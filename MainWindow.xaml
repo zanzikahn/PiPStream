@@ -1,0 +1,156 @@
+<Window x:Class="PiPCrunchy.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        mc:Ignorable="d"
+        Title="PiPStream - Multi-Platform Picture-in-Picture Viewer"
+        Style="{StaticResource ModernWindow}"
+        Height="720" Width="1280"
+        MinHeight="480" MinWidth="640"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Menu Bar -->
+        <Menu Grid.Row="0" Background="{StaticResource SecondaryBackground}">
+            <MenuItem Header="_Help" Foreground="{StaticResource TextPrimaryColor}">
+                <MenuItem Header="Check for Updates..." Click="CheckForUpdates_Click"/>
+                <Separator/>
+                <MenuItem Header="About PiPStream" Click="About_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- Top Control Bar -->
+        <Border Grid.Row="1"
+                Background="{StaticResource SecondaryBackground}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="0,0,0,1"
+                Padding="12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- URL Display -->
+                <TextBlock Grid.Column="0"
+                          x:Name="UrlTextBlock"
+                          Text="Select a streaming service below"
+                          Foreground="{StaticResource TextSecondaryColor}"
+                          VerticalAlignment="Center"
+                          Margin="0,0,16,0"
+                          TextTrimming="CharacterEllipsis"/>
+
+                <!-- Open PiP Button -->
+                <Button Grid.Column="1"
+                        x:Name="OpenPipButton"
+                        Content="Open Picture-in-Picture"
+                        Style="{StaticResource ModernButton}"
+                        Padding="16,6"
+                        Click="OpenPipButton_Click"
+                        ToolTip="Open a picture-in-picture window that stays on top"/>
+            </Grid>
+        </Border>
+
+        <!-- Streaming Service Navigation Bar -->
+        <Border Grid.Row="2"
+                Background="{StaticResource PrimaryBackground}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="0,0,0,1"
+                Padding="16,12">
+            <WrapPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <!-- Crunchyroll -->
+                <Button x:Name="CrunchyrollButton"
+                        Content="Crunchyroll"
+                        Style="{StaticResource StreamingServiceButton}"
+                        Click="CrunchyrollButton_Click"
+                        Tag="#F47521"
+                        Margin="4"
+                        ToolTip="Watch anime on Crunchyroll"/>
+
+                <!-- Netflix -->
+                <Button x:Name="NetflixButton"
+                        Content="Netflix"
+                        Style="{StaticResource StreamingServiceButton}"
+                        Click="NetflixButton_Click"
+                        Tag="#E50914"
+                        Margin="4"
+                        ToolTip="Watch shows and movies on Netflix"/>
+
+                <!-- Disney+ -->
+                <Button x:Name="DisneyButton"
+                        Content="Disney+"
+                        Style="{StaticResource StreamingServiceButton}"
+                        Click="DisneyButton_Click"
+                        Tag="#113CCF"
+                        Margin="4"
+                        ToolTip="Watch Disney, Pixar, Marvel, and Star Wars"/>
+
+                <!-- Prime Video -->
+                <Button x:Name="PrimeVideoButton"
+                        Content="Prime Video"
+                        Style="{StaticResource StreamingServiceButton}"
+                        Click="PrimeVideoButton_Click"
+                        Tag="#00A8E1"
+                        Margin="4"
+                        ToolTip="Watch on Amazon Prime Video"/>
+
+                <!-- YouTube -->
+                <Button x:Name="YouTubeButton"
+                        Content="YouTube"
+                        Style="{StaticResource StreamingServiceButton}"
+                        Click="YouTubeButton_Click"
+                        Tag="#FF0000"
+                        Margin="4"
+                        ToolTip="Watch videos on YouTube"/>
+
+                <!-- Twitch -->
+                <Button x:Name="TwitchButton"
+                        Content="Twitch"
+                        Style="{StaticResource StreamingServiceButton}"
+                        Click="TwitchButton_Click"
+                        Tag="#9146FF"
+                        Margin="4"
+                        ToolTip="Watch live streams on Twitch"/>
+
+                <!-- Flixtor -->
+                <Button x:Name="FlixtorButton"
+                        Content="Flixtor"
+                        Style="{StaticResource StreamingServiceButton}"
+                        Click="FlixtorButton_Click"
+                        Tag="#E74C3C"
+                        Margin="4"
+                        ToolTip="Browse Flixtor"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- WebView2 Browser -->
+        <Border Grid.Row="3"
+                Background="{StaticResource PrimaryBackground}">
+            <Grid>
+                <!-- Loading/Welcome Message -->
+                <TextBlock x:Name="WelcomeMessage"
+                          Text="👋 Welcome to PiPStream!&#x0a;&#x0a;Select a streaming service above to get started."
+                          FontSize="24"
+                          Foreground="{StaticResource TextSecondaryColor}"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          TextAlignment="Center"
+                          Visibility="Visible"/>
+
+                <wv2:WebView2 x:Name="MainWebView"
+                              NavigationStarting="MainWebView_NavigationStarting"
+                              NavigationCompleted="MainWebView_NavigationCompleted"
+                              Visibility="Collapsed"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
