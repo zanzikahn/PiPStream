@@ -38,7 +38,7 @@ You need the following tools installed:
 
 2. **Initialize repository** (if not already done):
    ```powershell
-   cd C:\Users\Zanzi\TOOLS\PiPTool\PiPCrunchy
+   cd C:\Users\Zanzi\TOOLS\PiPTool\PiPStream
    git init
    git add .
    git commit -m "Initial commit - PiPStream v2.0.3"
@@ -75,7 +75,7 @@ You need the following tools installed:
 1. Open PowerShell as Administrator
 2. Navigate to project directory:
    ```powershell
-   cd C:\Users\Zanzi\TOOLS\PiPTool\PiPCrunchy
+   cd C:\Users\Zanzi\TOOLS\PiPTool\PiPStream
    ```
 
 3. Run build script:

@@ -37,7 +37,7 @@ Replace `YOUR_GITHUB_USERNAME` with your actual GitHub username.
 ### Step 3: Push Code to GitHub
 
 ```powershell
-cd C:\Users\Zanzi\TOOLS\PiPTool\PiPCrunchy
+cd C:\Users\Zanzi\TOOLS\PiPTool\PiPStream
 
 git init
 git add .

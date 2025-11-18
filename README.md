@@ -1,6 +1,6 @@
-# PiPCrunchy - Crunchyroll Picture-in-Picture
+# PiPStream - Stream Picture-in-Picture
 
-A Windows desktop application that allows you to watch Crunchyroll in a Picture-in-Picture window that stays on top while you play games or use other applications.
+A Windows desktop application that allows you to watch Crunchyroll, Netflix, Disney+, Prime Video, YouTube, Twitch, and Flixtor in a Picture-in-Picture window that stays on top while you play games or use other applications.
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows-blue)
@@ -28,10 +28,10 @@ A Windows desktop application that allows you to watch Crunchyroll in a Picture-
 
 ### Easy Installation (Recommended)
 
-1. Download the latest `PiPCrunchy-Setup.exe` from the [Releases](https://github.com/yourusername/PiPCrunchy/releases) page
+1. Download the latest `PiPStream-Setup.exe` from the [Releases](https://github.com/yourusername/PiPStream/releases) page
 2. Run the installer
 3. Follow the on-screen instructions
-4. Launch PiPCrunchy from the Start Menu or Desktop shortcut
+4. Launch PiPStream from the Start Menu or Desktop shortcut
 
 That's it! The installer will automatically install all required dependencies.
 
@@ -42,8 +42,8 @@ If you prefer to build from source:
 1. Ensure you have [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) installed
 2. Clone this repository:
    ```bash
-   git clone https://github.com/yourusername/PiPCrunchy.git
-   cd PiPCrunchy
+   git clone https://github.com/yourusername/PiPStream.git
+   cd PiPStream
    ```
 3. Build the project:
    ```bash
@@ -58,7 +58,7 @@ If you prefer to build from source:
 
 ### Getting Started
 
-1. **Launch PiPCrunchy**: Open the application from your Start Menu or Desktop
+1. **Launch PiPStream**: Open the application from your Start Menu or Desktop
 2. **Login to Crunchyroll**: The main window will load Crunchyroll - login with your account
 3. **Browse Content**: Navigate to the anime or show you want to watch
 4. **Open Picture-in-Picture**: Click the "Open Picture-in-Picture" button in the top bar
@@ -139,10 +139,10 @@ Crunchyroll uses Widevine DRM for content protection, which is fully supported b
 1. Make sure you have a stable internet connection
 2. Try clicking the "Home" button to reload Crunchyroll
 3. Clear the application data:
-   - Close PiPCrunchy
-   - Navigate to: `%LOCALAPPDATA%\PiPCrunchy\WebView2Data`
+   - Close PiPStream
+   - Navigate to: `%LOCALAPPDATA%\PiPStream\WebView2Data`
    - Delete the folder
-   - Restart PiPCrunchy and login again
+   - Restart PiPStream and login again
 
 ### Video Not Playing
 
@@ -163,8 +163,8 @@ Crunchyroll uses Widevine DRM for content protection, which is fully supported b
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/PiPCrunchy.git
-cd PiPCrunchy
+git clone https://github.com/yourusername/PiPStream.git
+cd PiPStream
 
 # Restore dependencies
 dotnet restore
@@ -197,7 +197,7 @@ For a proper installer, you can use:
 - **Framework**: WPF (.NET 8.0)
 - **Browser Engine**: Microsoft Edge WebView2 (Chromium-based)
 - **Window Management**: Win32 API via P/Invoke for enhanced topmost behavior
-- **Session Storage**: WebView2 user data directory in `%LOCALAPPDATA%\PiPCrunchy`
+- **Session Storage**: WebView2 user data directory in `%LOCALAPPDATA%\PiPStream`
 
 ### Key Technologies
 
@@ -229,7 +229,7 @@ This is an independent project created for personal use and convenience. Users m
 ## Support
 
 If you encounter any issues or have suggestions:
-- Open an issue on [GitHub Issues](https://github.com/yourusername/PiPCrunchy/issues)
+- Open an issue on [GitHub Issues](https://github.com/yourusername/PiPStream/issues)
 - Check existing issues for solutions
 - Provide detailed information about your system and the problem
 
